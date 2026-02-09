@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 로그인 페이지 -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>Admin Login</h1>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="admin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="admin123" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="hint">ID: admin / PW: admin123</p>
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대시보드 페이지 -->
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="nav-right">
+                <span id="currentTime"></span>
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn" class="btn btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <!-- 통계 카드 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Total Users</h3>
+                        <p class="stat-number" id="totalUsers">1,234</p>
+                        <span class="stat-change positive">+12.5%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔔</div>
+                    <div class="stat-info">
+                        <h3>Active Sessions</h3>
+                        <p class="stat-number" id="activeSessions">156</p>
+                        <span class="stat-change positive">+5.2%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Revenue</h3>
+                        <p class="stat-number" id="totalRevenue">$45,678</p>
+                        <span class="stat-change positive">+8.1%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3>Alerts</h3>
+                        <p class="stat-number" id="alerts">3</p>
+                        <span class="stat-change negative">-2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 시스템 모니터링 -->
+            <div class="monitoring-section">
+                <h3>System Monitoring</h3>
+                <div class="monitoring-grid">
+                    <div class="monitor-card">
+                        <h4>CPU Usage</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="cpuProgress" style="width: 45%"></div>
+                        </div>
+                        <span class="monitor-value" id="cpuValue">45%</span>
+                    </div>
+                    <div class="monitor-card">
+                        <h4>Memory Usage</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="memoryProgress" style="width: 62%"></div>
+                        </div>
+                        <span class="monitor-value" id="memoryValue">62%</span>
+                    </div>
+                    <div class="monitor-card">
+                        <h4>Disk Usage</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="diskProgress" style="width: 78%"></div>
+                        </div>
+                        <span class="monitor-value" id="diskValue">78%</span>
+                    </div>
+                    <div class="monitor-card">
+                        <h4>Network Traffic</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="networkProgress" style="width: 33%"></div>
+                        </div>
+                        <span class="monitor-value" id="networkValue">33%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 최근 활동 로그 -->
+            <div class="activity-section">
+                <h3>Recent Activity Logs</h3>
+                <div class="activity-log">
+                    <table id="activityTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 서버 상태 -->
+            <div class="server-status">
+                <h3>Server Status</h3>
+                <div class="server-grid">
+                    <div class="server-card">
+                        <div class="server-name">Web Server 1</div>
+                        <div class="server-indicator online"></div>
+                        <div class="server-info">Online - 99.9% uptime</div>
+                    </div>
+                    <div class="server-card">
+                        <div class="server-name">Database Server</div>
+                        <div class="server-indicator online"></div>
+                        <div class="server-info">Online - 99.8% uptime</div>
+                    </div>
+                    <div class="server-card">
+                        <div class="server-name">API Server</div>
+                        <div class="server-indicator warning"></div>
+                        <div class="server-info">Warning - High load</div>
+                    </div>
+                    <div class="server-card">
+                        <div class="server-name">Cache Server</div>
+                        <div class="server-indicator online"></div>
+                        <div class="server-info">Online - 100% uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
